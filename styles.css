@@ -1,3 +1,9 @@
+/* =========================================================
+   NICO SERRÁN · ESTILOS COMUNES
+   Fuentes (Google Fonts, el mismo enlace en todas las páginas):
+   - Montserrat 300, 400, 500, 600
+   - Cormorant Garamond 500 normal, 400 cursiva y 500 cursiva
+   ========================================================= */
 
 * {
   margin: 0;
@@ -7,10 +13,11 @@
 
 :root {
   --azul: #465D83;
-  --gris: #777777;
+  --gris: #767676;      /* 4,54:1 sobre blanco (WCAG AA) */
   --oscuro: #242424;
   --blanco: #FFFFFF;
   --fondo: #FAFAF9;
+  --borde: #EEEEEE;
 }
 
 body {
@@ -22,283 +29,268 @@ body {
   flex-direction: column;
 }
 
+img {
+  max-width: 100%;
+}
+
+/* ---------- CABECERA Y MENÚ (iguales en todas las páginas) ---------- */
+
 .cabecera {
-  width: 100%;
-  min-height: 92px;
-  padding: 0 7%;
-  display: flex;
+  min-height: 66px;
+  padding: 0 6.5%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #eeeeee;
+  background: var(--blanco);
+  border-bottom: 1px solid var(--borde);
   position: relative;
   z-index: 2;
 }
 
 .marca {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 34px;
-  font-weight: 600;
+  justify-self: start;
   color: var(--azul);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1;
   text-decoration: none;
-  letter-spacing: -2px;
+  padding: 4px 0;
 }
 
 .menu {
   display: flex;
   align-items: center;
-  gap: 34px;
+  gap: 27px;
 }
 
 .menu a {
+  display: inline-block;
+  min-width: 24px;
+  padding: 7px 0;
+  text-align: center;
   color: var(--oscuro);
   text-decoration: none;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 1.4px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
-  transition: color 0.3s ease;
+  transition: color 0.2s ease;
 }
 
-.menu a:hover {
+.menu a:hover,
+.menu a[aria-current="page"] {
   color: var(--azul);
 }
 
-.idiomas {
-  display: flex;
-  gap: 12px;
-  align-items: center;
+/* La página actual se distingue también sin depender del color */
+.menu a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
-.idioma {
-  text-decoration: none;
-  font-size: 19px;
-  opacity: 0.55;
-  transition: opacity 0.3s ease;
-}
+/* ---------- PIE (igual en todas las páginas) ---------- */
 
-.idioma:hover,
-.idioma.activo {
-  opacity: 1;
-}
-
-.portada {
-  flex: 1;
-  width: 100%;
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 45px 10% 35px;
+.pie {
+  min-height: 55px;
+  padding: 10px 6.5%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 7%;
+  gap: 15px;
+  background: var(--blanco);
+  border-top: 1px solid var(--borde);
+  color: var(--gris);
+  font-size: 8px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.pie-contacto {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.pie-contacto a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--gris);
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: 0.3px;
+}
+
+.pie-contacto a:hover {
+  color: var(--azul);
+}
+
+.pie-instagram {
+  justify-content: center;
+  min-width: 24px;
+}
+
+.pie-instagram svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.pie-copyright {
+  white-space: nowrap;
+}
+
+/* ---------- PORTADA (Inicio) ---------- */
+
+.portada {
+  flex: 1;
+  min-height: 560px;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: linear-gradient(90deg, #bdbdbd 0%, #f5f5f5 24%, #fff 50%, #f5f5f5 76%, #bdbdbd 100%);
+}
+
+.foto-portada {
+  width: min(100%, 850px);
+  min-height: 560px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.foto-portada img {
+  position: absolute;
+  height: calc(100% - 12px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+/* Velo oscuro suave detrás del texto, del ancho de la foto y desvanecido antes
+   de sus bordes, para que el texto blanco se lea sobre la ropa clara. */
+.foto-portada {
+  container-type: size;
+}
+
+.foto-portada img {
+  z-index: 0;
+}
+
+.foto-portada::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 57%;
+  width: min(100cqw, calc((100cqh - 12px) * 0.6675));
+  height: 62%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.5) 55%, rgba(0, 0, 0, 0));
+  pointer-events: none;
 }
 
 .texto-portada {
-  flex: 1;
-  padding: 20px 0;
-  animation: aparecer 1s ease both;
+  z-index: 2;
+  position: absolute;
+  top: 57%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
 }
 
-.profesion {
-  color: var(--azul);
-  font-size: 11px;
-  font-weight: 600;
+.portfolio {
+  font-size: 10px;
   letter-spacing: 4px;
-  margin-bottom: 22px;
+  margin: 0 0 8px;
 }
 
-.profesion span {
-  padding: 0 5px;
-  color: #a7afbb;
-}
-
-h1 {
-  display: flex;
-  flex-direction: column;
-  line-height: 0.88;
-  margin-bottom: 28px;
-}
-
-.nombre-fuerte {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(68px, 8vw, 112px);
-  font-weight: 600;
-  letter-spacing: -7px;
-  color: var(--oscuro);
-}
-
-.apellido {
+.nombre-portada {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(76px, 9vw, 126px);
+  font-size: clamp(58px, 8vw, 88px);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 1px;
+  line-height: 1;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.profesion-portada {
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: 13px 0 5px;
+}
+
+.ciudad {
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin: 0 0 19px;
+}
+
+.descubrir {
+  display: inline-block;
+  color: #fff;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+  padding: 6px 0;
+  transition: opacity 0.2s ease;
+}
+
+.descubrir:hover {
+  opacity: 0.7;
+}
+
+.descubrir span {
+  margin-left: 8px;
+}
+
+/* ---------- PÁGINAS INTERIORES: títulos comunes ---------- */
+
+.etiqueta-seccion {
+  color: var(--azul);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.titulo-pagina {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(42px, 5vw, 65px);
+  font-weight: 500;
+  letter-spacing: -3px;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.titulo-pagina span {
+  color: var(--azul);
+  font-family: 'Cormorant Garamond', serif;
   font-weight: 400;
   font-style: italic;
-  letter-spacing: -3px;
-  color: var(--azul);
-  margin-left: 35px;
 }
 
 .linea {
   width: 65px;
   height: 1px;
   background: var(--azul);
-  margin: 32px 0 20px;
+  margin: 22px 0 28px;
 }
 
-.descripcion {
-  color: var(--gris);
-  font-size: 13px;
-  font-weight: 300;
-  letter-spacing: 2px;
-  margin-bottom: 38px;
-}
-
-.enlace-portada {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-  color: var(--oscuro);
-  text-decoration: none;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  border-bottom: 1px solid var(--azul);
-  padding-bottom: 10px;
-  transition: color 0.3s ease;
-}
-
-.enlace-portada span {
-  color: var(--azul);
-  font-size: 17px;
-}
-
-.enlace-portada:hover {
-  color: var(--azul);
-}
-
-.imagen-portada {
-  flex: 0 1 43%;
-  height: min(65vh, 570px);
-  min-height: 360px;
-  overflow: hidden;
-  background: var(--fondo);
-  animation: aparecer 1.2s ease both;
-}
-
-  .imagen-portada img {
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-  object-position: center;
-}
-
-.pie {
-  min-height: 55px;
-  padding: 0 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid #eeeeee;
-  color: #999999;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-}
-
-@keyframes aparecer {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (min-width: 1500px) {
-  .portada {
-    padding-top: 65px;
-    padding-bottom: 55px;
-  }
-}
-
-@media (max-width: 900px) {
-  .cabecera {
-    padding: 20px 5%;
-    flex-wrap: wrap;
-    gap: 18px;
-  }
-
-  .menu {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 18px;
-  }
-
-  .portada {
-    padding: 55px 7%;
-    gap: 5%;
-  }
-
-  .nombre-fuerte {
-    letter-spacing: -4px;
-  }
-}
-
-@media (max-width: 600px) {
-  .cabecera {
-    min-height: auto;
-  }
-
-  .menu {
-    gap: 13px;
-  }
-
-  .menu a {
-    font-size: 9px;
-  }
-
-  .portada {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 45px 8% 35px;
-    gap: 35px;
-  }
-
-  .texto-portada {
-    padding: 10px 0;
-  }
-
-  .nombre-fuerte {
-    font-size: 76px;
-  }
-
-  .apellido {
-    font-size: 88px;
-  }
-
-  .imagen-portada {
-    flex: none;
-    width: 100%;
-    height: 420px;
-    min-height: 0;
-  }
-
-  .pie {
-    padding: 18px 6%;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 8px;
-  }
-}
-
-/* PÁGINA SOBRE MÍ */
-
-.pagina-activa {
-  color: var(--azul) !important;
-}
+/* ---------- SOBRE MÍ ---------- */
 
 .sobre-mi {
   flex: 1;
@@ -314,34 +306,6 @@ h1 {
 
 .sobre-texto {
   max-width: 720px;
-}
-
-.etiqueta-seccion {
-  color: var(--azul);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  margin-bottom: 15px;
-}
-
-.sobre-texto h1 {
-  display: block;
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(42px, 5vw, 65px);
-  font-weight: 500;
-  letter-spacing: -3px;
-  margin-bottom: 20px;
-}
-
-.sobre-texto h1 span {
-  color: var(--azul);
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 400;
-  font-style: italic;
-}
-
-.sobre-texto .linea {
-  margin: 22px 0 28px;
 }
 
 .sobre-texto h2 {
@@ -378,6 +342,7 @@ h1 {
 .sobre-imagen img {
   display: block;
   width: 100%;
+  height: auto;
   max-height: 650px;
   object-fit: contain;
   object-position: center top;
@@ -392,14 +357,473 @@ h1 {
   margin-top: 15px;
 }
 
+/* ---------- PÁGINAS INTERIORES: maqueta común ---------- */
+
+.pagina {
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 65px 10%;
+}
+
+.intro {
+  max-width: 720px;
+  color: #555555;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 2;
+  margin-bottom: 36px;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 24px;
+  border: 1px solid var(--azul);
+  color: var(--azul);
+  background: var(--blanco);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.boton:hover {
+  background: var(--azul);
+  color: var(--blanco);
+}
+
+.boton-principal {
+  background: var(--azul);
+  color: var(--blanco);
+}
+
+.boton-principal:hover {
+  background: var(--oscuro);
+  border-color: var(--oscuro);
+}
+
+.boton svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+/* ---------- SHOWREEL ---------- */
+
+.video {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  aspect-ratio: 16 / 9;
+  background: #111111;
+  margin-bottom: 32px;
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ---------- CV ---------- */
+
+.cv-tarjeta {
+  max-width: 720px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px 28px;
+  padding: 32px;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+}
+
+.cv-icono {
+  width: 44px;
+  height: 56px;
+  color: var(--azul);
+  flex: none;
+}
+
+.cv-datos {
+  flex: 1 1 200px;
+}
+
+.cv-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--azul);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.cv-detalle {
+  margin-top: 6px;
+  color: #666666;  /* 5,5:1 sobre el fondo claro de la tarjeta */
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- GALERÍA ---------- */
+
+.galeria {
+  list-style: none;
+  columns: 3 260px;
+  column-gap: 14px;
+}
+
+.galeria li {
+  break-inside: avoid;
+  margin-bottom: 14px;
+}
+
+.galeria a {
+  display: block;
+  background: var(--fondo);
+}
+
+.galeria img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity 0.2s ease;
+}
+
+.galeria a:hover img {
+  opacity: 0.85;
+}
+
+/* ---------- CONTACTO ---------- */
+
+.contacto-lista {
+  list-style: none;
+  max-width: 720px;
+  border-top: 1px solid var(--borde);
+}
+
+.contacto-lista li {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  align-items: center;
+  gap: 4px 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.contacto-tipo {
+  color: var(--azul);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.contacto-lista a,
+.contacto-valor {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--oscuro);
+  font-size: 15px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contacto-lista a {
+  border-bottom: 1px solid transparent;
+}
+
+.contacto-lista a:hover {
+  color: var(--azul);
+  border-bottom-color: var(--azul);
+}
+
+/* ---------- ACCESIBILIDAD ---------- */
+
+.saltar {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--azul);
+  color: var(--blanco);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.saltar:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 3px;
+}
+
+.texto-portada :focus-visible,
+.visor :focus-visible {
+  outline-color: var(--blanco);
+}
+
+.saltar:focus-visible {
+  outline-color: var(--oscuro);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* ---------- VISOR DE FOTOS (galería) ---------- */
+
+html.visor-abierto {
+  overflow: hidden;
+}
+
+.visor {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(12, 12, 12, 0.95);
+  color: var(--blanco);
+}
+
+.visor::backdrop {
+  background: rgba(12, 12, 12, 0.95);
+}
+
+.visor[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.visor-figura {
+  width: 100%;
+  height: 100%;
+  padding: 24px 76px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.visor-imagen {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100% - 36px);
+  object-fit: contain;
+}
+
+.visor-contador {
+  color: #dddddd;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.visor-boton {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--blanco);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.visor-boton:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.visor-cerrar {
+  top: 16px;
+  right: 16px;
+}
+
+.visor-anterior,
+.visor-siguiente {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.visor-anterior {
+  left: 16px;
+}
+
+.visor-siguiente {
+  right: 16px;
+}
+
+@media (max-width: 600px) {
+  .visor-figura {
+    padding: 72px 12px 80px;
+  }
+
+  .visor-anterior,
+  .visor-siguiente {
+    top: auto;
+    bottom: 16px;
+    transform: none;
+  }
+}
+
+/* ---------- REDUCIR MOVIMIENTO ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- TABLETA ---------- */
+
 @media (max-width: 900px) {
   .sobre-mi {
     padding: 50px 7%;
     gap: 5%;
   }
+
+  .pagina {
+    padding: 50px 7%;
+  }
+}
+
+/* ---------- MÓVIL ---------- */
+
+@media (max-width: 700px) {
+  .cabecera {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 12px 4% 8px;
+    gap: 6px;
+  }
+
+  .marca {
+    justify-self: center;
+  }
+
+  /* El menú pasa a dos líneas de tres enlaces, alineadas en columnas */
+  .menu {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    column-gap: 22px;
+    row-gap: 0;
+    width: 100%;
+  }
+
+  .menu a {
+    font-size: 12px;
+    letter-spacing: 0.8px;
+    padding: 6px 0;
+    min-height: 28px;
+    text-align: center;
+  }
+
+  .pie {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 5%;
+    font-size: 12px;
+  }
+
+  .pie-contacto {
+    gap: 4px 16px;
+  }
+
+  .portada,
+  .foto-portada {
+    min-height: 600px;
+  }
+
+  .foto-portada img {
+    height: calc(100% - 10px);
+  }
+
+  .texto-portada,
+  .foto-portada::after {
+    top: 62%;
+  }
+
+  .portfolio {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+  }
+
+  .profesion-portada {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .descubrir {
+    font-size: 12px;
+  }
 }
 
 @media (max-width: 600px) {
+  .pagina {
+    padding: 40px 8%;
+  }
+
+  .cv-tarjeta {
+    padding: 24px;
+  }
+
+  .contacto-lista li {
+    grid-template-columns: 1fr;
+  }
+
   .sobre-mi {
     display: flex;
     flex-direction: column;
@@ -413,275 +837,17 @@ h1 {
     align-self: center;
   }
 
-  .sobre-texto h1 {
+  .titulo-pagina {
     font-size: 48px;
   }
 }
 
-/* PORTADA PRINCIPAL - NUEVO DISEÑO */
-
-.inicio-v2 {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: #fff;
-  color: #242424;
-  font-family: 'Montserrat', sans-serif;
-}
-
-.cabecera-v2 {
-  height: 66px;
-  min-height: 66px;
-  padding: 0 6.5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #fff;
-  border-bottom: 1px solid #eeeeee;
-  position: relative;
-  z-index: 2;
-}
-
-.monograma-v2 {
-  color: #465d83;
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 27px;
-  text-decoration: none;
-}
-
-.menu-v2 {
-  display: flex;
-  align-items: center;
-  gap: 27px;
-}
-
-.menu-v2 a {
-  color: #242424;
-  text-decoration: none;
-  font-size: 9px;
-  letter-spacing: 1.2px;
-  font-weight: 600;
-}
-
-.menu-v2 a:hover {
-  color: #465d83;
-}
-
-.idiomas-v2 {
-  display: flex;
-  gap: 10px;
-  font-size: 12px;
-}
-
-.idiomas-v2 a {
-  text-decoration: none;
-}
-
-.portada-v2 {
-  flex: 1;
-  min-height: 560px;
-  display: flex;
-  justify-content: center;
-  align-items: stretch;
-  background: linear-gradient(90deg, #bdbdbd 0%, #f5f5f5 24%, #fff 50%, #f5f5f5 76%, #bdbdbd 100%);
-}
-
-.foto-portada-v2 {
-  width: min(100%, 850px);
-  min-height: 560px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.foto-portada-v2 img {
-  position: absolute;
-  height: calc(100% - 12px);
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-  object-position: center;
-  display: block;
-}
-
-.texto-portada-v2 {
-  position: absolute;
-  top: 57%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 90%;
-  text-align: center;
-  color: #fff;
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
-}
-
-.portfolio-v2 {
-  font-size: 10px;
-  letter-spacing: 4px;
-  margin: 0 0 8px;
-}
-
-.texto-portada-v2 h1 {
-  margin: 0;
-  font-size: clamp(42px, 6vw, 65px);
-  line-height: 0.95;
-  font-weight: 700;
-}
-
-.texto-portada-v2 h1 span {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 700;
-}
-
-.texto-portada-v2 h1 em {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 500;
-  margin-left: 8px;
-}
-
-.profesion-v2 {
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin: 13px 0 5px;
-}
-
-.ciudad-v2 {
-  font-size: 9px;
-  letter-spacing: 3px;
-  margin: 0 0 19px;
-}
-
-.descubrir-v2 {
-  display: inline-block;
-  color: #fff;
-  text-decoration: none;
-  font-size: 10px;
-  letter-spacing: 1px;
-  border-bottom: 1px solid rgba(255,255,255,0.8);
-  padding-bottom: 6px;
-  transition: opacity 0.2s ease;
-}
-
-.descubrir-v2:hover {
-  opacity: 0.7;
-}
-
-.descubrir-v2 span {
-  margin-left: 8px;
-}
-
-.pie-v2 {
-  min-height: 55px;
-  padding: 10px 6.5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  background: #fff;
-  border-top: 1px solid #eeeeee;
-  font-size: 8px;
-  letter-spacing: 1px;
-  color: #888;
-}
-
-.contacto-pie-v2 {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.contacto-pie-v2 a {
-  color: #777;
-  text-decoration: none;
-  letter-spacing: 0.3px;
-}
-
-.contacto-pie-v2 a:hover {
-  color: #465d83;
-}
-
-.instagram-v2 svg {
-  width: 17px;
-  height: 17px;
-  display: block;
-}
-
-.copyright-v2 {
-  white-space: nowrap;
-}
-
-/* Adaptación a móviles */
-
-@media (max-width: 700px) {
-  .cabecera-v2 {
-    padding: 0 4%;
-    height: auto;
-    min-height: 65px;
-    flex-wrap: wrap;
-    gap: 10px;
+@media (max-width: 360px) {
+  .nombre-portada {
+    font-size: 50px;
   }
 
-  .menu-v2 {
-    order: 3;
-    width: 100%;
-    justify-content: center;
-    gap: 14px;
-    padding: 0 0 12px;
+  .menu {
+    column-gap: 14px;
   }
-
-  .menu-v2 a {
-    font-size: 8px;
-    letter-spacing: 0.5px;
-  }
-
-  .portada-v2,
-  .foto-portada-v2 {
-    min-height: 600px;
-  }
-
-  .foto-portada-v2 img {
-    height: calc(100% - 10px);
-    max-width: 100%;
-  }
-
-  .texto-portada-v2 {
-    top: 62%;
-  }
-
-  .texto-portada-v2 h1 {
-    font-size: clamp(36px, 10vw, 52px);
-  }
-
-  .portfolio-v2 {
-    font-size: 8px;
-    letter-spacing: 2.5px;
-  }
-
-  .profesion-v2 {
-    font-size: 9px;
-    letter-spacing: 2px;
-  }
-
-  .pie-v2 {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 15px 5%;
-  }
-
-  .contacto-pie-v2 {
-    gap: 10px;
-  }
-}
-
-.nombre-portada {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(58px, 8vw, 88px);
-  font-weight: 500;
-  font-style: italic;
-  letter-spacing: 1px;
-  line-height: 1;
-  margin: 0;
 }
