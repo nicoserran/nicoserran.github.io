@@ -417,3 +417,261 @@ h1 {
     font-size: 48px;
   }
 }
+
+/* PORTADA PRINCIPAL - NUEVO DISEÑO */
+
+.inicio-v2 {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: #242424;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.cabecera-v2 {
+  height: 66px;
+  min-height: 66px;
+  padding: 0 6.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border-bottom: 1px solid #eeeeee;
+  position: relative;
+  z-index: 2;
+}
+
+.monograma-v2 {
+  color: #465d83;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 27px;
+  text-decoration: none;
+}
+
+.menu-v2 {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.menu-v2 a {
+  color: #242424;
+  text-decoration: none;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  font-weight: 600;
+}
+
+.menu-v2 a:hover {
+  color: #465d83;
+}
+
+.idiomas-v2 {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.idiomas-v2 a {
+  text-decoration: none;
+}
+
+.portada-v2 {
+  flex: 1;
+  min-height: 560px;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: linear-gradient(90deg, #bdbdbd 0%, #f5f5f5 24%, #fff 50%, #f5f5f5 76%, #bdbdbd 100%);
+}
+
+.foto-portada-v2 {
+  width: min(100%, 850px);
+  min-height: 560px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.foto-portada-v2 img {
+  position: absolute;
+  height: calc(100% - 12px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.texto-portada-v2 {
+  position: absolute;
+  top: 57%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+}
+
+.portfolio-v2 {
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin: 0 0 8px;
+}
+
+.texto-portada-v2 h1 {
+  margin: 0;
+  font-size: clamp(42px, 6vw, 65px);
+  line-height: 0.95;
+  font-weight: 700;
+}
+
+.texto-portada-v2 h1 span {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+.texto-portada-v2 h1 em {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  margin-left: 8px;
+}
+
+.profesion-v2 {
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: 13px 0 5px;
+}
+
+.ciudad-v2 {
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin: 0 0 19px;
+}
+
+.descubrir-v2 {
+  display: inline-block;
+  color: #fff;
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid rgba(255,255,255,0.8);
+  padding-bottom: 6px;
+  transition: opacity 0.2s ease;
+}
+
+.descubrir-v2:hover {
+  opacity: 0.7;
+}
+
+.descubrir-v2 span {
+  margin-left: 8px;
+}
+
+.pie-v2 {
+  min-height: 55px;
+  padding: 10px 6.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  background: #fff;
+  border-top: 1px solid #eeeeee;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #888;
+}
+
+.contacto-pie-v2 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.contacto-pie-v2 a {
+  color: #777;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+}
+
+.contacto-pie-v2 a:hover {
+  color: #465d83;
+}
+
+.instagram-v2 svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+
+.copyright-v2 {
+  white-space: nowrap;
+}
+
+/* Adaptación a móviles */
+
+@media (max-width: 700px) {
+  .cabecera-v2 {
+    padding: 0 4%;
+    height: auto;
+    min-height: 65px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .menu-v2 {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 14px;
+    padding: 0 0 12px;
+  }
+
+  .menu-v2 a {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .portada-v2,
+  .foto-portada-v2 {
+    min-height: 600px;
+  }
+
+  .foto-portada-v2 img {
+    height: calc(100% - 10px);
+    max-width: 100%;
+  }
+
+  .texto-portada-v2 {
+    top: 62%;
+  }
+
+  .texto-portada-v2 h1 {
+    font-size: clamp(36px, 10vw, 52px);
+  }
+
+  .portfolio-v2 {
+    font-size: 8px;
+    letter-spacing: 2.5px;
+  }
+
+  .profesion-v2 {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .pie-v2 {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 5%;
+  }
+
+  .contacto-pie-v2 {
+    gap: 10px;
+  }
+}
