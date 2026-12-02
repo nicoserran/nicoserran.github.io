@@ -1,8 +1,8 @@
-# nitotoba.github.io
+# nicoserran.github.io
 
 Portfolio artístico de **Nico Serrán**, bailarín y cantante en Madrid.
 
-Web publicada: <https://nitotoba.github.io>
+Web publicada: <https://nicoserran.github.io>
 
 ## Páginas
 
