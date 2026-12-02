@@ -675,3 +675,13 @@ h1 {
     gap: 10px;
   }
 }
+
+.nombre-portada {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(58px, 8vw, 88px);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 1px;
+  line-height: 1;
+  margin: 0;
+}
