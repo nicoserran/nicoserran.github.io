@@ -1,112 +1,166 @@
 
 /* ESTILO GENERAL */
 
+* {
+    box-sizing: border-box;
+}
+
 body {
-    background-color: #11100f;
-    color: #f1ede6;
+    background-color: #ffffff;
+    color: #242424;
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    min-height: 100vh;
 }
 
-/* PORTADA CINEMATOGRAFICA */
-
-.portada {
-    min-height: 100vh;
-    background-image:
-        linear-gradient(
-            rgba(0, 0, 0, 0.25),
-            rgba(0, 0, 0, 0.65)
-        ),
-        url("retrato.JPG");
-    background-size: cover;
-    background-position: center 35%;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    text-align: center;
-    box-sizing: border-box;
-    padding: 60px 20px;
-}
-
-/* TEXTO SOBRE LA FOTOGRAFIA */
-
-.contenido-portada {
-    width: 100%;
-}
-
-.profesion {
-    color: #c9a878;
-    font-size: 14px;
-    letter-spacing: 5px;
-    margin-bottom: 15px;
-}
-
-h1 {
-    font-family: "Gill Sans MT", "Gill Sans", sans-serif;
-    font-size: clamp(48px, 9vw, 100px);
-    font-weight: normal;
-    color: #f1ede6;
-    margin: 0;
-}
-
-.subtitulo {
-    color: #f1ede6;
-    font-size: 16px;
-    letter-spacing: 3px;
-    margin-top: 15px;
-}
-
-/* SECCIONES */
-
-main {
-    background-color: #11100f;
-    padding: 30px 20px 70px;
-    max-width: 900px;
-    margin: auto;
-}
-
-h2 {
-    color: #c9a878;
-    font-family: Georgia, serif;
-    font-size: 28px;
-    text-align: center;
-    margin-top: 60px;
-}
-
-main p {
-    color: #f1ede6;
-    font-size: 16px;
-    line-height: 1.8;
-    text-align: center;
-}
-
-/* MENU DE NAVEGACION */
+/* MENU */
 
 .menu {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 35px;
+    gap: 30px;
     padding: 22px 15px;
-    background-color: #11100f;
+    background-color: #242424;
 }
 
 .menu a {
-    color: #c9a878;
+    color: #ffffff;
     text-decoration: none;
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 2px;
     transition: color 0.3s ease;
 }
 
 .menu a:hover {
-    color: #f1ede6;
+    color: #AAB8CF;
 }
 
-/* VIDEO DE YOUTUBE */
+/* PORTADA */
+
+.portada {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6%;
+    padding: 70px 8%;
+    background-color: #ffffff;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.texto-portada {
+    flex: 1;
+    max-width: 550px;
+}
+
+.profesion {
+    color: #465D83;
+    font-size: 13px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+}
+
+.portada h1 {
+    font-size: clamp(45px, 6vw, 85px);
+    line-height: 1.05;
+    margin: 0;
+    color: #242424;
+    letter-spacing: -2px;
+}
+
+.nombre-fuerte {
+    font-weight: bold;
+}
+
+.apellido {
+    font-weight: normal;
+}
+
+.portada-descripcion {
+    color: #777777;
+    font-size: 18px;
+    letter-spacing: 1px;
+    margin-top: 20px;
+}
+
+.portada-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 45px;
+    text-decoration: none;
+    color: #465D83;
+    font-size: 12px;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #465D83;
+    padding-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+.portada-link:hover {
+    color: #242424;
+    border-color: #242424;
+}
+
+.portada-link span {
+    font-size: 18px;
+}
+
+/* FOTO DE PORTADA */
+
+.imagen-portada {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 500px;
+}
+
+.imagen-portada img {
+    width: 100%;
+    max-width: 440px;
+    max-height: 650px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* SECCIONES */
+
+main {
+    background-color: #ffffff;
+    max-width: 1000px;
+    margin: auto;
+    padding: 30px 30px 80px;
+}
+
+section {
+    padding: 30px 0;
+}
+
+h2 {
+    color: #465D83;
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-align: center;
+    margin-top: 60px;
+    margin-bottom: 25px;
+}
+
+main p {
+    color: #777777;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: center;
+    max-width: 800px;
+    margin: 20px auto;
+}
+
+/* VIDEO */
 
 .video-container {
     position: relative;
@@ -124,7 +178,7 @@ main p {
     display: block;
 }
 
-/* INVITACION A YOUTUBE */
+/* YOUTUBE */
 
 .youtube-invitation {
     text-align: center;
@@ -140,7 +194,7 @@ main p {
 
 .arrows span {
     display: inline-block;
-    color: #c9a878;
+    color: #465D83;
     font-size: 22px;
     animation: arrowMove 1.8s infinite ease-in-out;
 }
@@ -165,14 +219,12 @@ main p {
     }
 }
 
-/* ICONO Y ENLACE YOUTUBE */
-
 .youtube-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
-    color: #c9a878;
+    color: #465D83;
     text-decoration: none;
     font-size: 12px;
     letter-spacing: 2px;
@@ -186,22 +238,22 @@ main p {
 }
 
 .youtube-link:hover {
-    color: #f1ede6;
+    color: #242424;
 }
 
 .youtube-link:hover .youtube-icon {
     transform: scale(1.15);
 }
 
-/* SECCION DEL CV */
+/* CV */
 
 .cv-link {
     display: block;
     width: fit-content;
     margin: 35px auto;
     padding: 14px 26px;
-    border: 1px solid #c9a878;
-    color: #c9a878;
+    border: 1px solid #465D83;
+    color: #465D83;
     text-decoration: none;
     text-align: center;
     font-size: 12px;
@@ -210,11 +262,11 @@ main p {
 }
 
 .cv-link:hover {
-    background-color: #c9a878;
-    color: #11100f;
+    background-color: #465D83;
+    color: #ffffff;
 }
 
-/* GALERÍA HORIZONTAL */
+/* GALERIA */
 
 .galeria-contenedor {
     display: flex;
@@ -248,45 +300,52 @@ main p {
     transform: scale(1.06);
 }
 
-/* BARRA DE DESPLAZAMIENTO */
-
 .galeria-contenedor::-webkit-scrollbar {
     height: 5px;
 }
 
 .galeria-contenedor::-webkit-scrollbar-track {
-    background: #292622;
+    background: #e5e5e5;
 }
 
 .galeria-contenedor::-webkit-scrollbar-thumb {
-    background: #c9a878;
+    background: #465D83;
 }
 
-/* ADAPTACIÓN A MÓVILES */
+/* CONTACTO */
 
-@media (max-width: 600px) {
-    .galeria-contenedor a {
-        flex-basis: 240px;
-        height: 310px;
-    }
-
-    .galeria-contenedor {
-        gap: 15px;
-    }
+.contact-email {
+    display: block;
+    text-align: center;
+    width: fit-content;
+    margin: 30px auto;
+    color: #465D83;
+    text-decoration: none;
+    border-bottom: 1px solid #465D83;
+    padding-bottom: 8px;
+    transition: color 0.3s ease;
 }
 
-/* AMPLIACION DE FOTOGRAFIAS */
+.contact-email:hover {
+    color: #242424;
+}
+
+.contact-location {
+    font-size: 12px !important;
+    letter-spacing: 3px;
+}
+
+/* LIGHTBOX */
 
 .lightbox {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(12, 11, 10, 0.96);
+    background: rgba(36, 36, 36, 0.97);
     align-items: center;
     justify-content: center;
     padding: 50px 70px;
-    box-sizing: border-box;
 }
 
 .lightbox.activo {
@@ -304,14 +363,14 @@ main p {
     position: absolute;
     background: transparent;
     border: none;
-    color: #c9a878;
+    color: #AAB8CF;
     cursor: pointer;
     font-family: Arial, sans-serif;
     transition: color 0.3s ease, transform 0.3s ease;
 }
 
 .lightbox button:hover {
-    color: #f1ede6;
+    color: #ffffff;
     transform: scale(1.15);
 }
 
@@ -333,9 +392,57 @@ main p {
     font-size: 30px;
 }
 
-/* LIGHTBOX EN MOVILES */
+/* MOVILES */
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
+
+    .menu {
+        gap: 16px;
+        padding: 18px 10px;
+    }
+
+    .menu a {
+        font-size: 10px;
+    }
+
+    .portada {
+        flex-direction: column-reverse;
+        min-height: auto;
+        padding: 40px 25px 60px;
+        gap: 35px;
+        text-align: center;
+    }
+
+    .texto-portada {
+        width: 100%;
+    }
+
+    .imagen-portada img {
+        max-width: 300px;
+        max-height: 450px;
+    }
+
+    .portada h1 {
+        font-size: 54px;
+    }
+
+    .portada-link {
+        margin-top: 25px;
+    }
+
+    main {
+        padding: 20px 20px 60px;
+    }
+
+    .galeria-contenedor a {
+        flex-basis: 240px;
+        height: 310px;
+    }
+
+    .galeria-contenedor {
+        gap: 15px;
+    }
+
     .lightbox {
         padding: 45px 35px;
     }
@@ -360,4 +467,3 @@ main p {
         top: 8px;
     }
 }
-
