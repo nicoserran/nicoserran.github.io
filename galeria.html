@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Galería de fotos de Nico Serrán, bailarín y cantante: retratos y momentos sobre el escenario.">
-  <title>Galería | Nico Serrán</title>
+  <meta name="description" content="Fotos de Nico Serrán, bailarín y cantante: retratos y momentos sobre el escenario.">
+  <title>Fotos | Nico Serrán</title>
   <!-- META -->
   <link rel="canonical" href="https://nicoserran.github.io/galeria.html">
   <link rel="alternate" hreflang="es" href="https://nicoserran.github.io/galeria.html">
+  <link rel="alternate" hreflang="en" href="https://nicoserran.github.io/galeria-en.html">
   <link rel="alternate" hreflang="x-default" href="https://nicoserran.github.io/galeria.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -16,8 +17,9 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nico Serrán">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:title" content="Galería | Nico Serrán">
-  <meta property="og:description" content="Galería de fotos de Nico Serrán, bailarín y cantante: retratos y momentos sobre el escenario.">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Fotos | Nico Serrán">
+  <meta property="og:description" content="Fotos de Nico Serrán, bailarín y cantante: retratos y momentos sobre el escenario.">
   <meta property="og:url" content="https://nicoserran.github.io/galeria.html">
   <meta property="og:image" content="https://nicoserran.github.io/img/compartir.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -25,8 +27,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Nico Serrán con camisa azul clara de rayas y camiseta blanca, sobre fondo negro.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Galería | Nico Serrán">
-  <meta name="twitter:description" content="Galería de fotos de Nico Serrán, bailarín y cantante: retratos y momentos sobre el escenario.">
+  <meta name="twitter:title" content="Fotos | Nico Serrán">
+  <meta name="twitter:description" content="Fotos de Nico Serrán, bailarín y cantante: retratos y momentos sobre el escenario.">
   <meta name="twitter:image" content="https://nicoserran.github.io/img/compartir.jpg">
   <meta name="twitter:image:alt" content="Nico Serrán con camisa azul clara de rayas y camiseta blanca, sobre fondo negro.">
   <!-- /META -->
@@ -36,25 +38,30 @@
   <link rel="stylesheet" href="styles.css">
   <script src="galeria.js" defer></script>
 </head>
-
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <header class="cabecera">
-    <a class="marca" href="index.html" aria-label="Nico Serrán, inicio">NS.</a>
+    <div class="cabecera-izq">
+      <nav class="idiomas" aria-label="Idioma">
+        <a href="galeria.html" hreflang="es" lang="es" aria-current="true" title="Español"><svg viewBox="0 0 3 2" aria-hidden="true" focusable="false"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg><span class="oculto">Español</span></a>
+        <a href="galeria-en.html" hreflang="en" lang="en" title="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><clipPath id="bandera-gb"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#bandera-gb)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span class="oculto">English</span></a>
+      </nav>
+      <a class="marca" href="index.html" aria-label="Nico Serrán, inicio">NS.</a>
+    </div>
     <nav class="menu" aria-label="Menú principal">
       <a href="index.html">Inicio</a>
-      <a href="sobre-mi.html">Sobre mí</a>
-      <a href="showreel.html">Showreel</a>
+      <a href="sobre-mi.html">Trayectoria</a>
+      <a href="showreel.html">Vídeo</a>
       <a href="cv.html">CV</a>
-      <a href="galeria.html" aria-current="page">Galería</a>
+      <a href="galeria.html" aria-current="page">Fotos</a>
       <a href="contacto.html">Contacto</a>
     </nav>
   </header>
 
   <main class="pagina" id="contenido" tabindex="-1">
     <p class="etiqueta-seccion">RETRATOS Y ESCENARIO</p>
-    <h1 class="titulo-pagina">Galería <span>de fotos</span></h1>
+    <h1 class="titulo-pagina">Fo<span>tos</span></h1>
     <div class="linea"></div>
     <p class="intro">Una selección de retratos y momentos sobre el escenario.</p>
 
@@ -90,7 +97,6 @@
     <div class="pie-contacto">
       <span>Contacto</span>
       <a href="mailto:nicoserran.artist@gmail.com">nicoserran.artist@gmail.com</a>
-      <a href="tel:+34691406847">+34 691 406 847</a>
       <a class="pie-instagram" href="https://www.instagram.com/nico_serran/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Nico Serrán (se abre en otra pestaña)">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/>

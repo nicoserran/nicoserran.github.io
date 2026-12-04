@@ -91,6 +91,48 @@ img {
   text-underline-offset: 4px;
 }
 
+/* ---------- BANDERAS DE IDIOMA (arriba a la izquierda) ---------- */
+
+.cabecera-izq {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.idiomas {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.idiomas a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 28px;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.idiomas a:hover,
+.idiomas a[aria-current="true"] {
+  opacity: 1;
+}
+
+.idiomas svg {
+  display: block;
+  width: 24px;
+  height: 16px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+/* El idioma actual se marca también sin depender de la opacidad */
+.idiomas a[aria-current="true"] svg {
+  box-shadow: 0 0 0 1px var(--blanco), 0 0 0 2px var(--azul);
+}
+
 /* ---------- PIE (igual en todas las páginas) ---------- */
 
 .pie {
@@ -290,7 +332,7 @@ img {
   margin: 22px 0 28px;
 }
 
-/* ---------- SOBRE MÍ ---------- */
+/* ---------- TRAYECTORIA (sobre-mi.html) ---------- */
 
 .sobre-mi {
   flex: 1;
@@ -567,6 +609,116 @@ img {
   border-bottom-color: var(--azul);
 }
 
+/* ---------- PEDIR TELÉFONO (formulario) ---------- */
+
+.pedir-telefono {
+  max-width: 720px;
+  margin-top: 56px;
+}
+
+.pedir-telefono h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 500;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.pedir-telefono h2 span {
+  color: var(--azul);
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+.pedir-telefono > p {
+  color: #555555;
+  font-size: 13px;
+  font-weight: 300;
+  line-height: 2;
+  margin-bottom: 24px;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
+  padding: 32px;
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo-ancho,
+.formulario .boton,
+.formulario .nota {
+  grid-column: 1 / -1;
+}
+
+.formulario .boton {
+  justify-self: start;
+  border: 1px solid var(--azul);
+  font-family: 'Montserrat', sans-serif;
+  cursor: pointer;
+}
+
+.campo label {
+  color: var(--azul);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.opcional {
+  color: #666666;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: none;
+}
+
+.campo input,
+.campo textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #8a8a8a;   /* 3,4:1 sobre el fondo: borde visible */
+  border-radius: 0;
+  background: var(--blanco);
+  color: var(--oscuro);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;             /* 16px evita el zoom automático en iPhone */
+}
+
+.campo textarea {
+  resize: vertical;
+}
+
+.campo input:focus-visible,
+.campo textarea:focus-visible {
+  outline-offset: 0;
+  border-color: var(--azul);
+}
+
+.nota {
+  color: #666666;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* ---------- ACCESIBILIDAD ---------- */
 
 .saltar {
@@ -749,6 +901,19 @@ html.visor-abierto {
     gap: 6px;
   }
 
+  .cabecera-izq {
+    justify-self: stretch;
+    justify-content: center;
+    position: relative;
+  }
+
+  .idiomas {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
   .marca {
     justify-self: center;
   }
@@ -822,6 +987,11 @@ html.visor-abierto {
 
   .contacto-lista li {
     grid-template-columns: 1fr;
+  }
+
+  .formulario {
+    grid-template-columns: 1fr;
+    padding: 22px;
   }
 
   .sobre-mi {
