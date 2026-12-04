@@ -9,12 +9,16 @@ Web publicada: <https://nicoserran.github.io>
 | Archivo | Página |
 | --- | --- |
 | `index.html` | Inicio |
-| `sobre-mi.html` | Sobre mí |
-| `showreel.html` | Showreel (vídeo de YouTube) |
+| `sobre-mi.html` | Trayectoria |
+| `showreel.html` | Vídeo (YouTube) |
 | `cv.html` | CV (`CV-NICOSERRAN.pdf`) |
-| `galeria.html` | Galería de fotos con visor (`galeria.js`) |
-| `contacto.html` | Contacto |
-| `404.html` | Página de error |
+| `galeria.html` | Fotos, con visor (`galeria.js`) |
+| `contacto.html` | Contacto y formulario para pedir el teléfono |
+| `gracias.html` | Confirmación tras pedir el teléfono |
+| `404.html` | Página de error (bilingüe) |
+
+Cada página tiene su versión en inglés con el sufijo `-en` (por ejemplo
+`index-en.html`). Las banderas de la cabecera cambian de idioma.
 
 ## Estructura
 

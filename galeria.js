@@ -10,6 +10,12 @@
   var enlaces = Array.prototype.slice.call(document.querySelectorAll('.galeria a'));
   if (!enlaces.length || typeof HTMLDialogElement !== 'function') return;
 
+  // Textos en el idioma de la página (español o inglés).
+  var ingles = (document.documentElement.lang || '').indexOf('en') === 0;
+  var txt = ingles
+    ? { titulo: 'Enlarged photo', cerrar: 'Close', anterior: 'Previous photo', siguiente: 'Next photo', foto: 'Photo', de: 'of' }
+    : { titulo: 'Foto ampliada', cerrar: 'Cerrar', anterior: 'Foto anterior', siguiente: 'Foto siguiente', foto: 'Foto', de: 'de' };
+
   var total = enlaces.length;
   var actual = 0;
 
@@ -19,17 +25,17 @@
   visor.setAttribute('aria-modal', 'true');
   visor.setAttribute('aria-labelledby', 'visor-titulo');
   visor.innerHTML =
-    '<h2 id="visor-titulo" class="oculto">Foto ampliada</h2>' +
+    '<h2 id="visor-titulo" class="oculto">' + txt.titulo + '</h2>' +
     '<figure class="visor-figura">' +
       '<img class="visor-imagen" alt="">' +
       '<figcaption class="visor-contador"></figcaption>' +
     '</figure>' +
     '<p class="oculto visor-anuncio" aria-live="polite"></p>' +
-    '<button type="button" class="visor-boton visor-cerrar" aria-label="Cerrar">' +
+    '<button type="button" class="visor-boton visor-cerrar" aria-label="' + txt.cerrar + '">' +
       '<span aria-hidden="true">×</span></button>' +
-    '<button type="button" class="visor-boton visor-anterior" aria-label="Foto anterior">' +
+    '<button type="button" class="visor-boton visor-anterior" aria-label="' + txt.anterior + '">' +
       '<span aria-hidden="true">‹</span></button>' +
-    '<button type="button" class="visor-boton visor-siguiente" aria-label="Foto siguiente">' +
+    '<button type="button" class="visor-boton visor-siguiente" aria-label="' + txt.siguiente + '">' +
       '<span aria-hidden="true">›</span></button>';
   document.body.appendChild(visor);
 
@@ -48,7 +54,7 @@
     var miniatura = enlace.querySelector('img');
     imagen.src = enlace.getAttribute('href');
     imagen.alt = miniatura ? miniatura.alt : '';
-    contador.textContent = 'Foto ' + (actual + 1) + ' de ' + total;
+    contador.textContent = txt.foto + ' ' + (actual + 1) + ' ' + txt.de + ' ' + total;
     anuncio.textContent = contador.textContent + '. ' + imagen.alt;
   }
 
