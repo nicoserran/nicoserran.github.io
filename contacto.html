@@ -47,7 +47,7 @@
       <a href="sobre-mi.html">Trayectoria</a>
       <a href="showreel.html">Vídeo</a>
       <a href="cv.html">CV</a>
-      <a href="galeria.html">Fotos</a>
+      <a href="galeria.html">Galería</a>
       <a href="contacto.html" aria-current="page">Contacto</a>
     </nav>
     <nav class="idiomas" aria-label="Idioma">
@@ -56,65 +56,71 @@
     </nav>
   </header>
 
-  <main class="pagina" id="contenido" tabindex="-1">
-    <p class="etiqueta-seccion">CONTACTO PROFESIONAL</p>
-    <h1 class="titulo-pagina">Datos de <span>contacto</span></h1>
-    <div class="linea"></div>
-    <p class="intro">Gracias por visitar este portfolio. Para propuestas profesionales, estos son sus datos de contacto.</p>
+  <main class="pagina contacto-pagina" id="contenido" tabindex="-1">
+    <div class="contacto-texto">
+      <p class="etiqueta-seccion">CONTACTO PROFESIONAL</p>
+      <h1 class="titulo-pagina">Datos de <span>contacto</span></h1>
+      <div class="linea"></div>
+      <p class="intro">Gracias por visitar este portfolio. Para propuestas profesionales, estos son sus datos de contacto.</p>
 
-    <ul class="contacto-lista" role="list">
-      <li>
-        <span class="contacto-tipo">Email</span>
-        <a href="mailto:nicoserran.artist@gmail.com">nicoserran.artist@gmail.com</a>
-      </li>
-      <li>
-        <span class="contacto-tipo">Instagram</span>
-        <a href="https://www.instagram.com/nico_serran/" target="_blank" rel="noopener noreferrer">@nico_serran<span class="oculto"> (se abre en otra pestaña)</span></a>
-      </li>
-      <li>
-        <span class="contacto-tipo">YouTube</span>
-        <a href="https://www.youtube.com/@nico_serran" target="_blank" rel="noopener noreferrer">@nico_serran<span class="oculto"> (se abre en otra pestaña)</span></a>
-      </li>
-      <li>
-        <span class="contacto-tipo">Ciudad</span>
-        <span class="contacto-valor">Madrid · España</span>
-      </li>
-    </ul>
+      <ul class="contacto-lista" role="list">
+        <li>
+          <span class="contacto-tipo">Email</span>
+          <a href="mailto:nicoserran.artist@gmail.com">nicoserran.artist@gmail.com</a>
+        </li>
+        <li>
+          <span class="contacto-tipo">Instagram</span>
+          <a href="https://www.instagram.com/nico_serran/" target="_blank" rel="noopener noreferrer">@nico_serran<span class="oculto"> (se abre en otra pestaña)</span></a>
+        </li>
+        <li>
+          <span class="contacto-tipo">YouTube</span>
+          <a href="https://www.youtube.com/@nico_serran" target="_blank" rel="noopener noreferrer">@nico_serran<span class="oculto"> (se abre en otra pestaña)</span></a>
+        </li>
+        <li>
+          <span class="contacto-tipo">Ciudad</span>
+          <span class="contacto-valor">Madrid · España</span>
+        </li>
+      </ul>
 
-    <section class="pedir-telefono" aria-labelledby="titulo-telefono">
-      <h2 id="titulo-telefono">¿Necesitas su <span>teléfono</span>?</h2>
-      <p>El número de teléfono no se muestra en la web. Déjale tus datos y Nico te lo enviará personalmente por email.</p>
+      <section class="pedir-telefono" aria-labelledby="titulo-telefono">
+        <h2 id="titulo-telefono">¿Necesitas su <span>teléfono</span>?</h2>
+        <p>El número de teléfono no se muestra en la web. Déjale tus datos y Nico te lo enviará personalmente por email.</p>
 
-      <form class="formulario" action="https://formsubmit.co/nicoserran.artist@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="Solicitud de teléfono desde la web">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://nicoserran.github.io/gracias.html">
-        <div class="trampa" aria-hidden="true">
-          <label>No rellenar <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
-        </div>
+        <form class="formulario" action="https://formsubmit.co/nicoserran.artist@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="Solicitud de teléfono desde la web">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_next" value="https://nicoserran.github.io/gracias.html">
+          <div class="trampa" aria-hidden="true">
+            <label>No rellenar <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label>
+          </div>
 
-        <div class="campo">
-          <label for="nombre">Nombre</label>
-          <input id="nombre" name="nombre" type="text" autocomplete="name" required maxlength="120">
-        </div>
-        <div class="campo">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required maxlength="160">
-        </div>
-        <div class="campo">
-          <label for="empresa">Empresa o proyecto <span class="opcional">(opcional)</span></label>
-          <input id="empresa" name="empresa" type="text" autocomplete="organization" maxlength="160">
-        </div>
-        <div class="campo campo-ancho">
-          <label for="motivo">Motivo de la solicitud</label>
-          <textarea id="motivo" name="motivo" rows="4" required maxlength="1500"></textarea>
-        </div>
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" required maxlength="120">
+          </div>
+          <div class="campo">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="160">
+          </div>
+          <div class="campo">
+            <label for="empresa">Empresa o proyecto <span class="opcional">(opcional)</span></label>
+            <input id="empresa" name="empresa" type="text" autocomplete="organization" maxlength="160">
+          </div>
+          <div class="campo campo-ancho">
+            <label for="motivo">Motivo de la solicitud</label>
+            <textarea id="motivo" name="motivo" rows="4" required maxlength="1500"></textarea>
+          </div>
 
-        <button class="boton boton-principal" type="submit">Solicitar teléfono</button>
-        <p class="nota">Tus datos solo se usarán para responder a esta solicitud. El formulario se envía a través del servicio FormSubmit.</p>
-      </form>
-    </section>
+          <button class="boton boton-principal" type="submit">Solicitar teléfono</button>
+          <p class="nota">Tus datos solo se usarán para responder a esta solicitud. El formulario se envía a través del servicio FormSubmit.</p>
+        </form>
+      </section>
+    </div>
+
+    <aside class="contacto-imagen">
+      <img src="img/contacto-1200.jpg" srcset="img/contacto-1200.jpg 872w, img/contacto-1800.jpg 1308w" sizes="(max-width: 900px) 84vw, 30vw" width="872" height="1200" loading="lazy" alt="Nico Serrán sonriendo, sentado en un taburete azul, con camiseta marrón y vaqueros, sobre fondo gris.">
+    </aside>
   </main>
 
   <footer class="pie">
