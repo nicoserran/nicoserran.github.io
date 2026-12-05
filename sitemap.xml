@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://nicoserran.github.io/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nicoserran.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nicoserran.github.io/index-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nicoserran.github.io/"/>
+    <image:image><image:loc>https://nicoserran.github.io/img/portada-1200.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nicoserran.github.io/index-en.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nicoserran.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nicoserran.github.io/index-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nicoserran.github.io/"/>
+    <image:image><image:loc>https://nicoserran.github.io/img/portada-1200.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nicoserran.github.io/sobre-mi.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nicoserran.github.io/sobre-mi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nicoserran.github.io/sobre-mi-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nicoserran.github.io/sobre-mi.html"/>
+    <image:image><image:loc>https://nicoserran.github.io/img/sobre-mi-1200.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nicoserran.github.io/sobre-mi-en.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nicoserran.github.io/sobre-mi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nicoserran.github.io/sobre-mi-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nicoserran.github.io/sobre-mi.html"/>
+    <image:image><image:loc>https://nicoserran.github.io/img/sobre-mi-1200.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nicoserran.github.io/showreel.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nicoserran.github.io/showreel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nicoserran.github.io/showreel-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nicoserran.github.io/showreel.html"/>
+  </url>
+  <url>
+    <loc>https://nicoserran.github.io/showreel-en.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nicoserran.github.io/showreel.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nicoserran.github.io/showreel-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nicoserran.github.io/showreel.html"/>
+  </url>
+  <url>
+    <loc>https://nicoserran.github.io/cv.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nicoserran.github.io/cv.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nicoserran.github.io/cv-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nicoserran.github.io/cv.html"/>
+  </url>
+  <url>
+    <loc>https://nicoserran.github.io/cv-en.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nicoserran.github.io/cv.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nicoserran.github.io/cv-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nicoserran.github.io/cv.html"/>
+  </url>
+  <url>
+    <loc>https://nicoserran.github.io/galeria.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nicoserran.github.io/galeria.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nicoserran.github.io/galeria-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nicoserran.github.io/galeria.html"/>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-5.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-7.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-8.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nicoserran.github.io/galeria-en.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nicoserran.github.io/galeria.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nicoserran.github.io/galeria-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nicoserran.github.io/galeria.html"/>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-4.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-5.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-6.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-7.jpg</image:loc></image:image>
+    <image:image><image:loc>https://nicoserran.github.io/img/galeria-8.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nicoserran.github.io/contacto.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nicoserran.github.io/contacto.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nicoserran.github.io/contacto-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nicoserran.github.io/contacto.html"/>
+    <image:image><image:loc>https://nicoserran.github.io/img/contacto-1200.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://nicoserran.github.io/contacto-en.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://nicoserran.github.io/contacto.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nicoserran.github.io/contacto-en.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nicoserran.github.io/contacto.html"/>
+    <image:image><image:loc>https://nicoserran.github.io/img/contacto-1200.jpg</image:loc></image:image>
+  </url>
+</urlset>
