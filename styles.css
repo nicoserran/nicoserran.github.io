@@ -573,6 +573,18 @@ img {
   border: 0;
 }
 
+.video-pie {
+  margin: -20px 0 40px;
+  color: var(--gris);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.video-pie em {
+  font-style: normal;
+}
+
 /* ---------- CV ---------- */
 
 .cv-tarjeta {
