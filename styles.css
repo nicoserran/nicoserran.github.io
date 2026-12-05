@@ -694,6 +694,40 @@ img {
   border-bottom-color: var(--azul);
 }
 
+/* Contacto: datos y formulario a la izquierda, foto a la derecha */
+.contacto-pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: start;
+  gap: 7%;
+}
+
+.contacto-imagen {
+  position: sticky;
+  top: 30px;
+  margin-top: 45px;
+}
+
+.contacto-imagen img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #8f969c;
+}
+
+@media (max-width: 900px) {
+  .contacto-pagina {
+    grid-template-columns: 1fr;
+  }
+
+  .contacto-imagen {
+    position: static;
+    width: 100%;
+    max-width: 420px;
+    margin: 48px auto 0;
+  }
+}
+
 /* ---------- PEDIR TELÉFONO (formulario) ---------- */
 
 .pedir-telefono {
