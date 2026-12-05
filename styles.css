@@ -49,14 +49,16 @@ img {
 
 .marca {
   justify-self: start;
-  color: var(--azul);
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 27px;
-  font-weight: 400;
-  font-style: italic;
-  line-height: 1;
-  text-decoration: none;
-  padding: 4px 0;
+  display: block;
+  padding: 6px 0;
+  line-height: 0;
+}
+
+/* Monograma NS (logotipo del dueño, versión oscura recortada) */
+.marca img {
+  display: block;
+  width: auto;
+  height: 46px;
 }
 
 .menu {
@@ -93,14 +95,8 @@ img {
 
 /* ---------- BANDERAS DE IDIOMA (arriba a la izquierda) ---------- */
 
-.cabecera-izq {
-  justify-self: start;
-  display: flex;
-  align-items: center;
-  gap: 22px;
-}
-
 .idiomas {
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -194,7 +190,7 @@ img {
   display: flex;
   justify-content: center;
   align-items: stretch;
-  background: linear-gradient(90deg, #bdbdbd 0%, #f5f5f5 24%, #fff 50%, #f5f5f5 76%, #bdbdbd 100%);
+  background: #0a0a0d;   /* el mismo negro que el fondo de la foto */
 }
 
 .foto-portada {
@@ -206,7 +202,7 @@ img {
   align-items: center;
 }
 
-.foto-portada img {
+.foto-portada > img {
   position: absolute;
   height: calc(100% - 12px);
   width: auto;
@@ -214,6 +210,15 @@ img {
   object-fit: contain;
   object-position: center;
   display: block;
+  /* Bordes difuminados para que la foto se funda con el fondo negro */
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent),
+    linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent),
+    linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
 }
 
 /* Velo oscuro suave detrás del texto, del ancho de la foto y desvanecido antes
@@ -222,7 +227,7 @@ img {
   container-type: size;
 }
 
-.foto-portada img {
+.foto-portada > img {
   z-index: 0;
 }
 
@@ -251,21 +256,57 @@ img {
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
 }
 
-.portfolio {
-  font-size: 10px;
-  letter-spacing: 4px;
-  margin: 0 0 8px;
+/* Logotipo (versión clara) con animación cada vez que se abre Inicio:
+   aparece desde un desenfoque y después lo cruza un destello metálico. */
+.sello {
+  margin: 0 auto 4px;
+  line-height: 0;
 }
 
-.nombre-portada {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(58px, 8vw, 88px);
-  font-weight: 500;
-  font-style: italic;
-  letter-spacing: 1px;
-  line-height: 1;
-  margin: 0;
-  white-space: nowrap;
+.sello picture {
+  position: relative;
+  display: block;
+  width: 200px;
+  margin: 0 auto;
+  animation: logo-aparecer 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s both;
+}
+
+.sello img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
+}
+
+.sello picture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.8) 50%, transparent 62%) no-repeat;
+  background-size: 260% 100%;
+  background-position: 150% 0;
+  -webkit-mask: url("img/logo-claro.webp") center / contain no-repeat;
+  mask: url("img/logo-claro.webp") center / contain no-repeat;
+  pointer-events: none;
+  animation: logo-destello 1.3s ease-in-out 1.5s both;
+}
+
+@keyframes logo-aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes logo-destello {
+  from { background-position: 150% 0; }
+  to { background-position: -50% 0; }
 }
 
 .profesion-portada {
@@ -297,6 +338,50 @@ img {
 
 .descubrir span {
   margin-left: 8px;
+}
+
+/* Ordenador: la foto ocupa el alto de la pantalla y el sello va al lado,
+   sobre el fondo negro, sin tapar la foto. */
+@media (min-width: 1000px) {
+  .portada {
+    align-items: center;
+  }
+
+  .foto-portada {
+    width: 100%;
+    min-height: 0;
+    container-type: normal;
+    gap: 4vw;
+    padding: 0 4vw;
+  }
+
+  .foto-portada > img {
+    position: static;
+    height: min(calc(100vh - 133px), 82vw);
+    min-height: 560px;
+    max-height: 1200px;
+    width: auto;
+  }
+
+  .foto-portada::after {
+    display: none;
+  }
+
+  .texto-portada {
+    position: static;
+    transform: none;
+    width: auto;
+    flex: none;
+    text-shadow: none;
+  }
+
+  .sello picture {
+    width: 310px;
+  }
+
+  .profesion-portada {
+    margin-top: 30px;
+  }
 }
 
 /* ---------- PÁGINAS INTERIORES: títulos comunes ---------- */
@@ -901,17 +986,10 @@ html.visor-abierto {
     gap: 6px;
   }
 
-  .cabecera-izq {
-    justify-self: stretch;
-    justify-content: center;
-    position: relative;
-  }
-
   .idiomas {
     position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
+    right: 4%;
+    top: 14px;
   }
 
   .marca {
@@ -952,7 +1030,7 @@ html.visor-abierto {
     min-height: 600px;
   }
 
-  .foto-portada img {
+  .foto-portada > img {
     height: calc(100% - 10px);
   }
 
@@ -961,9 +1039,8 @@ html.visor-abierto {
     top: 62%;
   }
 
-  .portfolio {
-    font-size: 8px;
-    letter-spacing: 2.5px;
+  .sello picture {
+    width: 175px;
   }
 
   .profesion-portada {
@@ -1013,8 +1090,8 @@ html.visor-abierto {
 }
 
 @media (max-width: 360px) {
-  .nombre-portada {
-    font-size: 50px;
+  .sello picture {
+    width: 150px;
   }
 
   .menu {

@@ -58,19 +58,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap">
+  <link rel="preload" as="image" href="img/logo-claro.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
   <header class="cabecera">
-    <div class="cabecera-izq">
-      <nav class="idiomas" aria-label="Idioma">
-        <a href="index.html" hreflang="es" lang="es" aria-current="true" title="Español"><svg viewBox="0 0 3 2" aria-hidden="true" focusable="false"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg><span class="oculto">Español</span></a>
-        <a href="index-en.html" hreflang="en" lang="en" title="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><clipPath id="bandera-gb"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#bandera-gb)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span class="oculto">English</span></a>
-      </nav>
-      <a class="marca" href="index.html" aria-label="Nico Serrán, inicio">NS.</a>
-    </div>
+    <a class="marca" href="index.html" aria-label="Nico Serrán, inicio"><picture><source srcset="img/logo-cabecera.webp" type="image/webp"><img src="img/logo-cabecera.png" width="155" height="144" alt=""></picture></a>
     <nav class="menu" aria-label="Menú principal">
       <a href="index.html" aria-current="page">Inicio</a>
       <a href="sobre-mi.html">Trayectoria</a>
@@ -79,6 +74,10 @@
       <a href="galeria.html">Fotos</a>
       <a href="contacto.html">Contacto</a>
     </nav>
+    <nav class="idiomas" aria-label="Idioma">
+      <a href="index.html" hreflang="es" lang="es" aria-current="true" title="Español"><svg viewBox="0 0 3 2" aria-hidden="true" focusable="false"><rect width="3" height="2" fill="#AA151B"/><rect y="0.5" width="3" height="1" fill="#F1BF00"/></svg><span class="oculto">Español</span></a>
+      <a href="index-en.html" hreflang="en" lang="en" title="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><clipPath id="bandera-gb"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#bandera-gb)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span class="oculto">English</span></a>
+    </nav>
   </header>
 
   <main class="portada" id="contenido" tabindex="-1">
@@ -86,8 +85,7 @@
       <img src="img/portada-1200.jpg" srcset="img/portada-1200.jpg 801w, img/portada-1800.jpg 1201w" sizes="(max-width: 700px) 100vw, min(850px, calc((100vh - 133px) * 0.667))" width="801" height="1200" fetchpriority="high" alt="Nico Serrán sentado en un taburete azul, con camisa azul clara de rayas, camiseta blanca y vaqueros, sobre fondo negro.">
 
       <div class="texto-portada">
-        <p class="portfolio">PORTFOLIO ARTÍSTICO</p>
-        <h1 class="nombre-portada">Nico Serrán</h1>
+        <h1 class="sello"><picture><source srcset="img/logo-claro.webp" type="image/webp"><img src="img/logo-claro.png" width="600" height="703" alt="Nico Serrán, artist"></picture></h1>
         <p class="profesion-portada">BAILARÍN · CANTANTE</p>
         <p class="ciudad">MADRID</p>
         <a class="descubrir" href="sobre-mi.html">Descubrir más sobre su trayectoria<span aria-hidden="true">→</span></a>
